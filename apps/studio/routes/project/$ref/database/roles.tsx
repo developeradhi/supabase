@@ -16,13 +16,11 @@ import { DocsButton } from '@/components/ui/DocsButton'
 import { UnknownInterface } from '@/components/ui/UnknownInterface'
 import { useIsFeatureEnabled } from '@/hooks/misc/useIsFeatureEnabled'
 import { DOCS_URL } from '@/lib/constants'
-import { searchBoolean, searchEnum, searchString } from '@/lib/search-params'
+import { searchBoolean, searchString } from '@/lib/search-params'
 
 const databaseRolesSearchSchema = z.object({
   new: searchBoolean(),
   delete: searchString(),
-  search: searchString(),
-  filter: searchEnum(['all', 'active']),
 })
 
 export const Route = createFileRoute('/project/$ref/database/roles')({
